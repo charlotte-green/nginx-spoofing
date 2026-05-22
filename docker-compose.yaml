@@ -1,0 +1,12 @@
+include:
+  - docker/flask-app/compose.flask-app.yaml
+  - docker/nginx/compose.nginx1.yaml
+  - docker/nginx/compose.nginx2.yaml
+  - docker/nginx/compose.nginx3.yaml
+
+networks:
+  proxy-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.50.0.0/24

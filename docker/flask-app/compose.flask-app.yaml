@@ -1,0 +1,10 @@
+services:
+  flask-app:
+    container_name: spoofing_flask-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    networks:
+      proxy-net:
+        ipv4_address: 10.50.0.20
